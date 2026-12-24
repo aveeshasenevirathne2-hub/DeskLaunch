@@ -11,5 +11,5 @@ if [[ -n "${DESKLAUNCH_ENGINE_DIR:-}" ]]; then
     mkdir -p "$destination/Contents/Resources/Engine"
     cp "$DESKLAUNCH_ENGINE_DIR"/{scrcpy,scrcpy-server,scrcpy.png,disconnected.png,LICENSE} "$destination/Contents/Resources/Engine/"
 fi
-xcrun swiftc -parse-as-library -O -target "$(uname -m)-apple-macosx26.0" mac/DeskLaunch.swift -o "$destination/Contents/MacOS/DeskLaunch"
+xcrun swiftc -parse-as-library -O -target "$(uname -m)-apple-macosx26.0" mac/DeskLaunch.swift mac/Phone.swift -o "$destination/Contents/MacOS/DeskLaunch"
 codesign --force --sign - "$destination"

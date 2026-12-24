@@ -41,3 +41,14 @@ Run `./build-apk.sh /absolute/path/DeskLaunch.apk` with JDK 17+, Android platfor
 - [Samsung DeX compatibility](https://www.samsung.com/us/support/answer/ANS10001972/)
 - [Android Wireless debugging](https://developer.android.com/tools/adb#connect-to-a-device-over-wi-fi)
 - [Official scrcpy releases](https://github.com/Genymobile/scrcpy/releases)
+## Mac and Android 1.1 preview
+
+Install both 1.1 downloads. Choose the USB serial or paired Wi-Fi address under Phone. The listener switch controls desktop requests separately. Choose an empty connection to stop panel syncing.
+
+* Mirror opens a keyboard and mouse controlled phone window. Camera opens a 720p front-camera window. To use this in calls, capture DeskLaunch Live in OBS and start OBS Virtual Camera. There is no native camera extension.
+* Read battery in the panel, control playback and volume, or ring a connected phone for up to 15 seconds. Silent mode may suppress the ring.
+* Expand Files and transfers to drop files into Android Downloads or browse shared storage. Click a file to download it. Screenshot sync checks DCIM/Screenshots and Pictures/Screenshots for new images about every two seconds. Downloads go to Downloads/DeskLaunch.
+* Enable clipboard on both devices and keep DeskLaunch focused on Android. Copy fresh text after connecting. Sync uses polling and skips marked sensitive Android clips. Paste an HTTP(S) address or copy one from Android and choose where to open it. Browser history and tabs are not synchronized.
+* Grant notification access on Android and enable mirroring on Mac for up to 40 current alerts. Only use trusted computers. Authorized debugging hosts can request notifications while the phone is unlocked once access is granted. Disable notification access in Android Settings to revoke it.
+
+Apple Silicon, macOS 26+, Android Platform Tools and Android 15+ required. Ad-hoc signed Mac preview. Windows remains on the 1.0 desktop listener. The A56 accepted the APK and passed a USB-to-Wi-Fi file round trip. Full UI and camera calling workflows remain unverified.

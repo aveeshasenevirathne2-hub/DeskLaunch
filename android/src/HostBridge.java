@@ -20,6 +20,10 @@ public final class HostBridge extends ContentProvider {
             }
             return result;
         }
+        if (method.matches("alerts|clip|ring|quiet")) {
+            result.putString("payload", Sync.call(getContext(),method,arg));
+            return result;
+        }
         String[] fields = arg == null ? new String[0] : arg.split(":", -1);
         if (fields.length != 2 || !fields[0].matches("[0-9a-f-]{36}") || !fields[1].matches("[0-9a-f]{32}")) {
             result.putBoolean("accepted", false);

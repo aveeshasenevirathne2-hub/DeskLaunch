@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             if (stateLabel != null) {
+                Sync.tick(MainActivity.this);
                 String state = Session.state();
                 stateLabel.setText(switch (state) {
                     case "active" -> "Desktop session open";
@@ -60,8 +61,13 @@ public class MainActivity extends Activity {
         handler.post(tick);
     }
 
+    @Override public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        if (stateLabel != null) { Sync.focused=focus; if (!focus) Sync.reset(); else Sync.tick(this); }
+    }
     @Override protected void onPause() {
         handler.removeCallbacks(tick);
+        Sync.reset();
         super.onPause();
     }
 
@@ -85,6 +91,13 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams panel = new LinearLayout.LayoutParams(-1, -2);
         panel.topMargin = dp(20);
         view.addView(card, panel);
+        view.addView(text("Mac sharing", 21, true));
+        android.widget.Switch clip=new android.widget.Switch(this);
+        clip.setText("Sync clipboard while open");
+        clip.setChecked(Sync.enabled);
+        clip.setOnCheckedChangeListener((v,b)->{Sync.reset(); Sync.enabled=b;});
+        view.addView(clip);
+        view.addView(button("Notification access", () -> startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))));
         view.addView(button("Add Quick Settings tile", this::addTile));
         view.addView(button("Open developer options", () -> {
             try {

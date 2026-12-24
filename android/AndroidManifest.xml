@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.desklaunch.android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.desklaunch.android" android:versionCode="2" android:versionName="1.1.0">
     <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="36"/>
     <queries><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent></queries>
     <application android:label="DeskLaunch" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:icon="@drawable/desk">
@@ -9,6 +9,7 @@
         <service android:name=".LaunchTile" android:exported="true" android:label="DeskLaunch" android:icon="@drawable/desk" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
         </service>
+        <service android:name=".Alerts" android:exported="false" android:label="DeskLaunch" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
         <provider android:name=".HostBridge" android:authorities="dev.desklaunch.android.bridge" android:exported="true"/>
     </application>
 </manifest>

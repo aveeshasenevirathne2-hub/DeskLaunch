@@ -18,7 +18,7 @@ final class Listener: ObservableObject {
          NSHomeDirectory() + "/Library/Android/sdk/platform-tools", "/usr/bin", "/bin"]
     }
 
-    private func executable(_ name: String) -> URL? {
+    func executable(_ name: String) -> URL? {
         toolPaths.map { URL(fileURLWithPath: $0).appendingPathComponent(name) }.first {
             FileManager.default.isExecutableFile(atPath: $0.path)
         }
@@ -142,7 +142,7 @@ struct DeskLaunchApp: App {
                 .frame(minWidth: 510, minHeight: 440)
         }
         .windowStyle(.hiddenTitleBar)
-        .defaultSize(width: 615, height: 510)
+        .defaultSize(width: 680, height: 760)
     }
 }
 
@@ -173,6 +173,7 @@ struct Dashboard: View {
                 .padding(15)
                 .glassEffect(.regular, in: .rect(cornerRadius: 21))
 
+                PhonePanel(listener: listener)
                 Picker("Open as", selection: $listener.mode) {
                     Text("Automatic").tag("auto")
                     Text("App workspace").tag("workspace")
