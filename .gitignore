@@ -1,0 +1,13 @@
+.signing.p12
+*.keystore
+*.jks
+*.p12
+*.apk
+*.app/
+*.dmg
+*.exe
+__pycache__/
+.DS_Store
+verify/
+DeskLaunch.iconset/
+DeskLaunch.png

@@ -1,0 +1,10 @@
+files = [defines["app"]]
+symlinks = {"Applications": "/Applications"}
+background = defines["background"]
+icon_locations = {"DeskLaunch.app": (198, 224), "Applications": (482, 224)}
+window_rect = ((120, 120), (680, 410))
+icon_size = 98
+show_toolbar = False
+show_status_bar = False
+show_sidebar = False
+default_view = "icon-view"
